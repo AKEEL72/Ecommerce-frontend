@@ -1,4 +1,4 @@
-import axios from 'axios';
+import API from "../../api";
 import { formatCurrency } from "../../utils/money";
 import { useState } from "react";
 import CheckmarkIcon from '../../assets/images/icons/checkmark.png';
@@ -8,7 +8,7 @@ export function Product({product, loadCart}) {
   const [showAddedMessage, setShowAddedMessage] = useState(false);
 
   const addToCart = async () => {
-    await axios.post('/api/cart-items', {
+    await API.post('/api/cart-items', {
       productId: product.id,
       quantity
     })

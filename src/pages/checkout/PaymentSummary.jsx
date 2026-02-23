@@ -1,11 +1,11 @@
-import axios from "axios";
+import API from "../../api";
 import { useNavigate } from "react-router";
 import { formatCurrency } from "../../utils/money"
 
 export function PaymentSummary({paymentSummary, loadCart}) {
   const navigate = useNavigate();
   const createOrder = async () => {
-    await axios.post('/api/orders');
+    await API.post('/api/orders');
     await loadCart();
     navigate('/orders');
   }

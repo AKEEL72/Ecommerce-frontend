@@ -1,4 +1,4 @@
-import axios from 'axios';
+import API from '../../api';
 import { formatCurrency } from "../../utils/money";
 import dayjs from "dayjs";
 
@@ -17,7 +17,7 @@ export function DeliveryOptions({deliveryOptions, cartItem, loadCart}) {
         }
 
         const updateDeliveryOption = async () => {
-          await axios.put(`/api/cart-items/${cartItem.productId}`, {
+          await API.put(`/api/cart-items/${cartItem.productId}`, {
             deliveryOptionId: deliveryOption.id
           })
           loadCart()

@@ -1,4 +1,5 @@
-import axios from 'axios'
+import axios from 'axios';
+import API from './api';
 import { useState, useEffect } from 'react'
 import { Route, Routes } from 'react-router'
 import { HomePage } from './pages/home/HomePage'
@@ -14,7 +15,7 @@ function App() {
   const[cart, setCart] = useState([])
 
   const loadCart = async () => {
-    const response = await axios.get("/api/cart-items?expand=product")
+    const response = await API.get("/api/cart-items?expand=product")
     setCart(response.data);
   }
 

@@ -1,4 +1,4 @@
-import axios from 'axios';
+import API from '../../api';
 import { Header } from '../../components/Header';
 import { useEffect, useState } from 'react';
 import './HomePage.css';
@@ -13,7 +13,7 @@ export function HomePage({cart, loadCart}) {
   useEffect(() => {
     const getHomeData = async () => {
       const urlPath = search ? `/api/products?search=${search}` : '/api/products';
-      const response = await axios.get(urlPath);
+      const response = await API.get(urlPath);
       setProducts(response.data);
     }
     getHomeData();

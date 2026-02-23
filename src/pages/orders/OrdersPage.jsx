@@ -1,4 +1,4 @@
-import axios from 'axios';
+import API from '../../api';
 import { Header } from '../../components/Header';
 import { useEffect, useState } from 'react';
 import './OrdersPage.css';
@@ -10,7 +10,7 @@ export function OrdersPage({ cart, loadCart}) {
 
   useEffect(() => {
     const getOrdersData = async () => {
-      const response = await axios.get('/api/orders?expand=products')
+      const response = await API.get('/api/orders?expand=products')
       setOrders(response.data);
     }
     getOrdersData();

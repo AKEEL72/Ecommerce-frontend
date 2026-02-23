@@ -1,4 +1,4 @@
-import axios from 'axios';
+import API from '../api';
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
 import { Header } from '../components/Header';
@@ -12,7 +12,7 @@ export function TrackingPage({cart}) {
 
   useEffect(() => {
     const getTrackingData = async () => {
-      const response = await axios.get(`/api/orders/${orderId}?expand=products`);
+      const response = await API.get(`/api/orders/${orderId}?expand=products`);
       setOrder(response.data);
     }
     getTrackingData();

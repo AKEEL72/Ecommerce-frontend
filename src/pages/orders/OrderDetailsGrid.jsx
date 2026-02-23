@@ -1,4 +1,4 @@
-import axios from "axios";
+import API from "../../api";
 import dayjs from "dayjs";
 import { Link } from 'react-router';
 import { Fragment } from "react";
@@ -9,7 +9,7 @@ export function OrderDetailsGrid({order, loadCart}) {
     <div className="order-details-grid">
       {order.products.map((orderProduct) => {
         const addToCart = async () => {
-          await axios.post('/api/cart-items', {
+          await API.post('/api/cart-items', {
             productId: orderProduct.product.id,
             quantity: 1
           })
